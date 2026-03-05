@@ -1,0 +1,12 @@
+@import "responsivo";
+@import "mixins";
+@import "home";
+@import "geral";
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  font-family: "Montserrat", sans-serif;
+}
