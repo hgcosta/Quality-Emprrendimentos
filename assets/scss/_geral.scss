@@ -1,0 +1,114 @@
+@use "variables" as *;
+.header {
+  width: 100%;
+  background: #000e1980;
+  padding: 0.5rem;
+  position: absolute;
+  top: 0;
+  .content-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1320px;
+    width: 100%;
+    padding: 15px 0;
+    margin: 0 auto;
+  }
+  .logo {
+    img {
+      width: 200px;
+    }
+  }
+
+  .menu {
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      display: flex;
+      align-items: center;
+      gap: 20px;
+
+      li {
+        a {
+          text-decoration: none;
+          color: $branco;
+          font-weight: 500;
+          font-size: 14px;
+
+          transition: 0.3s;
+          font-weight: 400;
+
+          font-size: 12px;
+          text-transform: uppercase;
+          &:hover {
+            // color: $cor-destaque;
+          }
+        }
+      }
+      .destaque {
+        background: #006896;
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 13px;
+        text-transform: uppercase;
+        width: 166px;
+        display: block;
+        text-align: center;
+
+        height: 60px;
+        display: flex;
+        align-items: center;
+        transition: all ease-in-out 0.5s;
+        &:hover {
+          opacity: 0.9;
+          background-color: $branco;
+          a {
+            color: $cor-destaque;
+          }
+        }
+        a {
+          display: block;
+          line-height: 15px;
+        }
+      }
+    }
+  }
+}
+
+.content-cta-geral {
+  margin: 5rem auto;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  .linha {
+    width: 100%;
+    height: 1px;
+    background-color: $cor-destaque;
+  }
+  a {
+    width: 265px;
+    height: 46px;
+    opacity: 1;
+    border-radius: 8px;
+    padding-top: 10px;
+    padding-right: 16px;
+    padding-bottom: 10px;
+    padding-left: 16px;
+    border: solid 1px #006896;
+    color: #006896;
+    background-color: #fff;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26px;
+    text-align: center;
+    margin-left: 1.5rem;
+    text-decoration: none;
+    transition: all ease-in-out 0.5s;
+    &:hover {
+      background-color: $cor-destaque;
+      color: $branco;
+    }
+  }
+}

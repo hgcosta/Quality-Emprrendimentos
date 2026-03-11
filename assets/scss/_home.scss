@@ -1,0 +1,313 @@
+.hero-home {
+  background: url("../img/bg-home.jpg");
+  background-size: cover;
+  width: 100%;
+  height: 705px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-position: center;
+  .container {
+    h2 {
+      font-family: Montserrat;
+      font-size: 36px;
+      color: $branco;
+      max-width: 453px;
+      font-weight: 700;
+      margin-bottom: 0;
+      margin-top: 50px;
+    }
+    h3 {
+      font-family: Montserrat;
+      font-size: 36px;
+      color: $branco;
+      max-width: 453px;
+      font-weight: 400;
+    }
+    p {
+      font-family: Montserrat;
+      font-weight: 300;
+      font-size: 20px;
+      line-height: 30px;
+      color: $branco;
+      width: 419px;
+    }
+    a {
+      width: 210px;
+      height: 46px;
+
+      display: block;
+
+      background-color: $cor-destaque;
+      color: $branco;
+      border-radius: 8px;
+      border-width: 1px;
+      padding: 10px;
+      text-decoration: none;
+      transition: all ease-in-out 0.5s;
+      border: solid 1px $branco;
+      &:hover {
+        background-color: $branco;
+        color: $cor-destaque;
+      }
+    }
+  }
+}
+
+.servicos-home {
+  .content-servicos-home {
+    padding: 3rem 0 1rem 0;
+    max-width: 1210px;
+    margin: 0 auto;
+    h3 {
+      color: #006896;
+      font-weight: 700;
+      font-size: 40px;
+    }
+  }
+  .carousel-wrapper {
+    position: relative;
+    max-width: 1200px;
+    margin: auto;
+  }
+  .carousel-container {
+    overflow: hidden;
+  }
+  .carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+  .slide {
+    min-width: 33.33%;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+  .slide:nth-child(3) {
+    .card h3 {
+      max-width: 235px;
+    }
+  }
+  .card {
+    background: #fff;
+    padding: 30px 0;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .icon {
+    margin-bottom: 20px;
+  }
+  .card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #006896;
+    font-weight: 700;
+    max-width: 280px;
+    font-size: 24px;
+  }
+  .card p {
+    flex: 1;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26px;
+    color: #4a4a4a;
+    max-width: 286px;
+  }
+  .cta {
+    color: #006896;
+    font-weight: bold;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26px;
+    padding: 10px;
+    border: solid 1px #006896;
+    border-radius: 8px;
+    max-width: 110px;
+    text-align: center;
+    transition: all ease-in-out 0.5s;
+    &:hover {
+      background-color: #006896;
+      color: #fff;
+    }
+  }
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    cursor: pointer;
+    z-index: 20;
+    outline: none;
+  }
+  .arrow img {
+    width: 44px;
+    height: 44px;
+  }
+  .prev {
+    left: -80px;
+  }
+  .next {
+    right: -80px;
+  }
+  @media (max-width: 900px) {
+    .slide {
+      min-width: 50%;
+    }
+    .prev {
+      left: -40px;
+    }
+    .next {
+      right: -40px;
+    }
+  }
+  @media (max-width: 600px) {
+    .slide {
+      min-width: 100%;
+    }
+  }
+}
+
+.galeria-obras-home {
+  .content-galeria-home {
+    display: flex;
+    padding: 0;
+    margin-bottom: 0;
+    article {
+      width: 20%;
+      img {
+        width: 100%;
+        height: 330px;
+        object-fit: cover;
+      }
+    }
+  }
+}
+
+.carrosel-obras {
+  padding-bottom: 3rem;
+  .content-info-obras {
+    padding: 3rem 0;
+    max-width: 1210px;
+    margin: 0 auto;
+    h3 {
+      color: #006896;
+      font-weight: 700;
+      font-size: 40px;
+      font-weight: 400;
+      strong {
+        font-weight: 700;
+      }
+    }
+  }
+  .carousel-single-wrapper {
+    position: relative;
+    max-width: 1160px;
+    margin: auto;
+  }
+
+  .carousel-single-container {
+    overflow: hidden;
+  }
+
+  .carousel-single-track {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+
+  .carousel-single-slide {
+    min-width: 100%;
+
+    box-sizing: border-box;
+  }
+
+  .carousel-single-card {
+    background: #fff;
+    // padding: 40px;
+    display: flex;
+    .content-imagem {
+      img {
+        width: 440px;
+        height: 444px;
+        object-fit: cover;
+      }
+    }
+  }
+
+  .carousel-single-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .carousel-single-prev {
+    left: -60px;
+    outline: none;
+  }
+
+  .carousel-single-next {
+    right: -60px;
+    outline: none;
+  }
+
+  .carousel-single-arrow img {
+    width: 44px;
+  }
+  .content-info {
+    padding: 20px 77px;
+    h4 {
+      color: #006896;
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 24px;
+      margin-bottom: 1.3rem;
+    }
+    span {
+      font-weight: 500;
+      font-style: Medium;
+      font-size: 20px;
+      color: #4a4a4a;
+    }
+    img {
+      margin-right: 0.75rem;
+    }
+    p {
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 26px;
+      color: #4a4a4a;
+      max-width: 534px;
+      margin-bottom: 1.3rem;
+    }
+    .local-pin {
+      margin-bottom: 1.3rem;
+      display: flex;
+      align-items: center;
+    }
+    a {
+      color: #006896;
+      font-weight: bold;
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 26px;
+      padding: 10px;
+      border: solid 1px #006896;
+      border-radius: 8px;
+      max-width: 110px;
+      text-align: center;
+      transition: all ease-in-out 0.5s;
+      display: inline-block;
+      &:hover {
+        color: #fff;
+        background-color: #006896;
+      }
+    }
+  }
+}

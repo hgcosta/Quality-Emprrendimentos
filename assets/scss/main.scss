@@ -1,8 +1,8 @@
-@import "responsivo";
+@import "variaveis";
 @import "mixins";
-@import "home";
 @import "geral";
-
+@import "home";
+@import "responsivo";
 html {
   scroll-behavior: smooth;
 }
