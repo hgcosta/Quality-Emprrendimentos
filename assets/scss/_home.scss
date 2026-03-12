@@ -220,7 +220,7 @@
 
   .carousel-single-slide {
     min-width: 100%;
-
+    padding: 0 0 0 2rem;
     box-sizing: border-box;
   }
 
@@ -307,6 +307,229 @@
       &:hover {
         color: #fff;
         background-color: #006896;
+      }
+    }
+  }
+}
+
+.equipamentos-home {
+  .content-equipamentos-home {
+    padding: 0rem 0 1rem 0;
+
+    h3 {
+      color: #006896;
+      font-weight: 700;
+      font-size: 40px;
+      text-align: center;
+    }
+  }
+  .carousel-wrapper {
+    position: relative;
+    max-width: 1200px;
+    margin: auto;
+  }
+  .carousel-container {
+    overflow: hidden;
+  }
+  .carousel-track {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+  .slide {
+    min-width: 33.33%;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+  .slide:nth-child(3) {
+    .card h3 {
+      max-width: 235px;
+    }
+  }
+
+  .card {
+    background: #fff;
+    padding: 30px 0;
+    border-radius: 12px;
+
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    .content-img {
+      img {
+        height: 235px;
+        width: 330px;
+        object-fit: cover;
+        margin-bottom: 1rem;
+      }
+    }
+
+    h4 {
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 24px;
+      color: #006896;
+      margin-bottom: 1.3rem;
+    }
+    p {
+      color: #000;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 26px;
+      max-width: 295px;
+    }
+  }
+  .icon {
+    margin-bottom: 20px;
+  }
+
+  .cta {
+    color: #006896;
+    font-weight: bold;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26px;
+    padding: 10px;
+    border: solid 1px #006896;
+    border-radius: 8px;
+    max-width: 110px;
+    text-align: center;
+    transition: all ease-in-out 0.5s;
+    &:hover {
+      background-color: #006896;
+      color: #fff;
+    }
+  }
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    cursor: pointer;
+    z-index: 20;
+    outline: none;
+  }
+  .arrow img {
+    width: 44px;
+    height: 44px;
+  }
+  .prev {
+    left: -80px;
+  }
+  .next {
+    right: -80px;
+  }
+  @media (max-width: 900px) {
+    .slide {
+      min-width: 50%;
+    }
+    .prev {
+      left: -40px;
+    }
+    .next {
+      right: -40px;
+    }
+  }
+  @media (max-width: 600px) {
+    .slide {
+      min-width: 100%;
+    }
+  }
+}
+
+.compliance-home {
+  background: linear-gradient(180deg, #006896 0%, #004962 100%);
+  padding: 3rem 0;
+  .content-info-compliance {
+    max-width: 1210px;
+    margin: 0 auto;
+    h3 {
+      color: $branco;
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 40px;
+      margin-bottom: 1.3rem;
+    }
+  }
+  .accordion {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 0.5rem;
+    color: $branco;
+    &__item {
+      margin-bottom: 1rem;
+    }
+
+    &__header {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.3s;
+      color: $branco;
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 20px;
+      border-bottom: 0.5px solid #ffffff5c;
+      outline: none;
+      padding: 1.5rem 0;
+    }
+
+    &__icon {
+      font-size: 22px;
+      transition: transform 0.3s;
+    }
+
+    &__content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      padding: 0;
+
+      p {
+        padding: 10px 0 20px;
+        color: #555;
+        line-height: 1.6;
+      }
+    }
+
+    &__item.active {
+      border-bottom: solid 0.5px #ffffff5c;
+      .accordion__content {
+        max-height: 200px;
+        p {
+          font-weight: 400;
+          font-size: 18px;
+          line-height: 26px;
+          color: $branco;
+        }
+      }
+
+      .accordion__icon {
+        transform: rotate(180deg);
+      }
+    }
+  }
+  .content-cta-geral {
+    margin: 3rem auto 0 auto;
+    .linha {
+      background-color: #ffffff5c;
+    }
+    a {
+      background-color: transparent;
+      color: $branco;
+      width: 305px;
+      border: solid 1px $branco;
+      &:hover {
+        background-color: #ffffff5c;
       }
     }
   }
