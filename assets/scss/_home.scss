@@ -11,7 +11,7 @@
     h2 {
       font-family: Montserrat;
       font-size: 36px;
-      color: $branco;
+      color: #fff;
       max-width: 453px;
       font-weight: 700;
       margin-bottom: 0;
@@ -20,7 +20,7 @@
     h3 {
       font-family: Montserrat;
       font-size: 36px;
-      color: $branco;
+      color: #fff;
       max-width: 453px;
       font-weight: 400;
     }
@@ -29,8 +29,11 @@
       font-weight: 300;
       font-size: 20px;
       line-height: 30px;
-      color: $branco;
+      color: #fff;
       width: 419px;
+      @include tablet {
+        width: 100%;
+      }
     }
     a {
       width: 210px;
@@ -38,31 +41,36 @@
 
       display: block;
 
-      background-color: $cor-destaque;
-      color: $branco;
+      background-color: #006896;
+      color: #fff;
       border-radius: 8px;
       border-width: 1px;
       padding: 10px;
       text-decoration: none;
       transition: all ease-in-out 0.5s;
-      border: solid 1px $branco;
+      border: solid 1px #fff;
       &:hover {
-        background-color: $branco;
-        color: $cor-destaque;
+        background-color: #fff;
+        color: #006896;
       }
     }
   }
 }
 
 .servicos-home {
+  @include tablet {
+    padding: 0 1rem;
+  }
   .content-servicos-home {
     padding: 3rem 0 1rem 0;
     max-width: 1210px;
     margin: 0 auto;
+
     h3 {
       color: #006896;
       font-weight: 700;
       font-size: 40px;
+      text-align: center;
     }
   }
   .carousel-wrapper {
@@ -87,7 +95,7 @@
       max-width: 235px;
     }
   }
-  .card {
+  .card-servico {
     background: #fff;
     padding: 30px 0;
     border-radius: 12px;
@@ -95,25 +103,52 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+    transition: all ease-in-out 0.5s;
+    padding-left: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-left: 0;
+    border: none !important;
+    &:hover {
+      background: linear-gradient(180deg, #006896 0%, #004962 100%);
+      h3 {
+        color: #fff;
+      }
+      p {
+        color: #fff;
+      }
+      .cta {
+        color: #fff;
+        border-color: #fff;
+      }
+      .icon {
+        filter: brightness(0) invert(1);
+      }
+    }
   }
   .icon {
     margin-bottom: 20px;
   }
-  .card h3 {
+  .card-servico h3 {
     font-size: 20px;
     margin-bottom: 15px;
     color: #006896;
     font-weight: 700;
     max-width: 280px;
     font-size: 24px;
+    text-align: center;
+    margin: 0 auto 15px auto;
   }
-  .card p {
+  .card-servico p {
     flex: 1;
     font-weight: 400;
     font-size: 16px;
     line-height: 26px;
     color: #4a4a4a;
-    max-width: 286px;
+    max-width: 326px;
+    text-align: center;
+    margin: 0 0 1rem 0;
   }
   .cta {
     color: #006896;
@@ -159,9 +194,15 @@
     }
     .prev {
       left: -40px;
+      @include tablet {
+        display: none;
+      }
     }
     .next {
       right: -40px;
+      @include tablet {
+        display: none;
+      }
     }
   }
   @media (max-width: 600px) {
@@ -172,10 +213,14 @@
 }
 
 .galeria-obras-home {
+  @include tablet {
+    display: none;
+  }
   .content-galeria-home {
     display: flex;
     padding: 0;
     margin-bottom: 0;
+
     article {
       width: 20%;
       img {
@@ -189,10 +234,14 @@
 
 .carrosel-obras {
   padding-bottom: 3rem;
+  @include tablet {
+    padding: 1rem 1rem;
+  }
   .content-info-obras {
     padding: 3rem 0;
     max-width: 1210px;
     margin: 0 auto;
+
     h3 {
       color: #006896;
       font-weight: 700;
@@ -222,17 +271,27 @@
     min-width: 100%;
     padding: 0 0 0 2rem;
     box-sizing: border-box;
+    @include tablet {
+      padding: 0;
+    }
   }
 
   .carousel-single-card {
     background: #fff;
     // padding: 40px;
     display: flex;
+    @include tablet {
+      flex-direction: column;
+    }
     .content-imagem {
       img {
         width: 440px;
         height: 444px;
         object-fit: cover;
+        @include tablet {
+          width: 100%;
+          height: 100%;
+        }
       }
     }
   }
@@ -249,11 +308,19 @@
   .carousel-single-prev {
     left: -60px;
     outline: none;
+    @include tablet {
+      left: 0;
+      display: none;
+    }
   }
 
   .carousel-single-next {
     right: -60px;
     outline: none;
+    @include tablet {
+      right: 0;
+      display: none;
+    }
   }
 
   .carousel-single-arrow img {
@@ -261,6 +328,9 @@
   }
   .content-info {
     padding: 20px 77px;
+    @include tablet {
+      padding: 20px 0;
+    }
     h4 {
       color: #006896;
       font-weight: 700;
@@ -323,6 +393,11 @@
       text-align: center;
     }
   }
+  .owl-carousel-equipamentos {
+    position: relative;
+    max-width: 1200px;
+    margin: auto;
+  }
   .carousel-wrapper {
     position: relative;
     max-width: 1200px;
@@ -346,36 +421,49 @@
     }
   }
 
-  .card {
+  .card-equipamentos {
     background: #fff;
-    padding: 30px 0;
+    padding: 30px 10px;
     border-radius: 12px;
-
+    border: none;
     height: 100%;
     display: flex;
     flex-direction: column;
+    @include tablet {
+      padding: 1rem;
+    }
     .content-img {
+      @include tablet {
+        margin-bottom: 1rem;
+      }
       img {
         height: 235px;
-        width: 330px;
+        width: 100%;
         object-fit: cover;
         margin-bottom: 1rem;
+        @include tablet {
+          width: 100%;
+          height: 100%;
+        }
       }
     }
 
     h4 {
       font-weight: 700;
       font-style: Bold;
-      font-size: 24px;
+      font-size: 22px;
       color: #006896;
-      margin-bottom: 1.3rem;
+      margin-bottom: 1rem;
+      text-align: center;
     }
     p {
       color: #000;
       font-weight: 400;
-      font-size: 16px;
-      line-height: 26px;
-      max-width: 295px;
+      font-size: 15px;
+      line-height: 24px;
+      text-align: center;
+      margin: 0 auto;
+      max-width: 350px;
     }
   }
   .icon {
@@ -426,9 +514,17 @@
     }
     .prev {
       left: -40px;
+      @include tablet {
+        left: 0;
+        display: none;
+      }
     }
     .next {
       right: -40px;
+      @include tablet {
+        right: 0;
+        display: none;
+      }
     }
   }
   @media (max-width: 600px) {
@@ -439,17 +535,80 @@
 }
 
 .compliance-home {
-  background: linear-gradient(180deg, #006896 0%, #004962 100%);
-  padding: 3rem 0;
+  .comp-content-hero {
+    display: flex;
+    @include tablet {
+      flex-direction: column;
+    }
+    .col-img {
+      width: 50%;
+      @include tablet {
+        width: 100%;
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right;
+      }
+    }
+    .col-info {
+      width: 50%;
+      background: linear-gradient(180deg, #006896 0%, #004962 100%);
+      padding: 3rem 3rem;
+      @include tablet {
+        width: 100%;
+        padding: 2rem 1rem;
+      }
+    }
+    .content-cta-geral-comp {
+      display: flex;
+      justify-self: center;
+      margin-top: 2.5rem;
+      a {
+        width: 265px;
+        height: 46px;
+        opacity: 1;
+        border-radius: 8px;
+        padding-top: 10px;
+        padding-right: 16px;
+        padding-bottom: 10px;
+        padding-left: 16px;
+        border: solid 1px #fff;
+        color: #fff;
+        background-color: transparent;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 26px;
+        text-align: center;
+
+        text-decoration: none;
+        transition: all ease-in-out 0.5s;
+        &:hover {
+          background-color: #006896;
+          color: #fff;
+        }
+      }
+    }
+  }
+  @include tablet {
+    padding: 1.5rem 1rem;
+  }
   .content-info-compliance {
     max-width: 1210px;
     margin: 0 auto;
+    @include tablet {
+      width: 100%;
+    }
     h3 {
-      color: $branco;
+      color: #fff;
       font-weight: 700;
       font-style: Bold;
       font-size: 40px;
       margin-bottom: 1.3rem;
+      @include tablet {
+        font-size: 35px;
+      }
     }
   }
   .accordion {
@@ -457,7 +616,7 @@
     max-width: 1200px;
     margin: auto;
     padding: 0 0.5rem;
-    color: $branco;
+    color: #fff;
     &__item {
       margin-bottom: 1rem;
     }
@@ -474,7 +633,7 @@
       align-items: center;
       cursor: pointer;
       transition: 0.3s;
-      color: $branco;
+      color: #fff;
       font-weight: 700;
       font-style: Bold;
       font-size: 20px;
@@ -496,7 +655,6 @@
 
       p {
         padding: 10px 0 20px;
-        color: #555;
         line-height: 1.6;
       }
     }
@@ -505,11 +663,14 @@
       border-bottom: solid 0.5px #ffffff5c;
       .accordion__content {
         max-height: 200px;
+        @include tablet {
+          max-height: inherit;
+        }
         p {
           font-weight: 400;
           font-size: 18px;
           line-height: 26px;
-          color: $branco;
+          color: #fff;
         }
       }
 
@@ -525,11 +686,204 @@
     }
     a {
       background-color: transparent;
-      color: $branco;
+      color: #fff;
       width: 305px;
-      border: solid 1px $branco;
+      border: solid 1px #fff;
       &:hover {
         background-color: #ffffff5c;
+      }
+    }
+  }
+}
+
+.compromisso-home {
+  padding: 3rem 0;
+  @include tablet {
+    padding: 1.5rem 0;
+  }
+  .content-compromisso {
+    display: flex;
+    max-width: 1200px;
+    @include tablet {
+      width: 100%;
+      flex-direction: column-reverse;
+    }
+    .col-info {
+      padding: 3rem 3rem 3rem 0;
+      width: 50%;
+      @include tablet {
+        width: 100%;
+        padding: 1rem 0;
+      }
+      h3 {
+        font-weight: 700;
+        font-size: 40px;
+        line-height: 100%;
+        color: #006896;
+        @include tablet {
+          text-align: center;
+          font-size: 26px;
+          margin-bottom: 1rem;
+        }
+      }
+      p {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 26px;
+        color: #4a4a4a;
+        @include tablet {
+          text-align: center;
+        }
+      }
+    }
+    .col-img {
+      width: 50%;
+      @include tablet {
+        width: 100%;
+      }
+      img {
+        height: 304px;
+        object-fit: cover;
+        width: 100%;
+        @include tablet {
+          height: 100%;
+        }
+      }
+    }
+  }
+}
+.fale-conosco-home {
+  padding-bottom: 6rem;
+  @include tablet {
+    padding-bottom: 4rem;
+  }
+  .content-fale-conosco {
+    display: flex;
+    align-items: center;
+    @include tablet {
+      flex-direction: column;
+      padding: 0 1rem;
+    }
+    .col-info {
+      width: 50%;
+      @include tablet {
+        width: 100%;
+      }
+      h3 {
+        color: #006896;
+        font-weight: 700;
+        font-size: 40px;
+        line-height: 100%;
+        margin-bottom: 1.5rem;
+      }
+      p {
+        font-weight: 400;
+        font-size: 16px;
+        color: #4a4a4a;
+        line-height: 26px;
+        max-width: 550px;
+        margin-bottom: 2.5rem;
+      }
+      .info-secundaria {
+        margin-bottom: 1rem;
+      }
+      li {
+        margin-bottom: 0.5rem;
+      }
+      a {
+        font-weight: 600;
+        font-size: 16px;
+        color: #4a4a4a;
+        text-decoration: none;
+        img {
+          margin-right: 0.3rem;
+        }
+      }
+      span {
+        font-weight: bold;
+        color: #4a4a4a;
+        display: inline-block;
+        margin-bottom: 1rem;
+      }
+    }
+    .col-form {
+      width: 50%;
+      display: flex;
+      justify-content: flex-end;
+      @include tablet {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .item {
+        background: linear-gradient(180deg, #006896 0%, #004962 100%);
+        padding: 50px;
+        width: 467px;
+        @include tablet {
+          width: 100%;
+          padding: 50px 20px;
+        }
+      }
+      p {
+        font-weight: 400;
+        color: #fff;
+        font-size: 16px;
+        width: 379px;
+        line-height: 26px;
+        @include tablet {
+          width: 100%;
+        }
+      }
+      .input-info {
+        display: flex;
+        flex-direction: column;
+        input {
+          border: none;
+          border-bottom: 0.7px solid #ffffff;
+          background-color: transparent;
+          margin-bottom: 1rem;
+          color: #fff;
+          font-weight: 400;
+          padding: 0.7rem;
+
+          &::placeholder {
+            color: #fff;
+          }
+          &:focus {
+            outline: none;
+          }
+        }
+        select {
+          border: none;
+          border-bottom: 0.7px solid #ffffff;
+          background-color: transparent;
+          margin-bottom: 1rem;
+          color: #fff;
+          font-weight: 400;
+          padding: 0.7rem;
+          background: #005170;
+          &::placeholder {
+            color: #fff;
+          }
+          &:focus {
+            outline: none;
+          }
+        }
+        button {
+          background-color: transparent;
+          color: #ffffff;
+          border: 1px solid #ffffff;
+          width: 152px;
+          height: 46px;
+          text-align: center;
+          border-radius: 8px;
+          margin-top: 1.5rem;
+          cursor: pointer;
+          transition: all ease-in-out 5s;
+          &:hover {
+            background-color: #ffffff5c;
+          }
+        }
       }
     }
   }

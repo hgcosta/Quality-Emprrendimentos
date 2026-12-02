@@ -1,0 +1,329 @@
+.obras-interno {
+  padding: 4rem 0 6rem 0;
+  @include tablet {
+    padding: 4rem 1rem;
+  }
+  .chamada {
+    color: #4a4a4a;
+    font-weight: 400;
+    width: 690px;
+    font-size: 16px;
+    margin: 1rem auto 3rem auto;
+    line-height: 26px;
+    text-align: center;
+    @include tablet {
+      width: 100%;
+    }
+  }
+
+  .filtro-obras {
+    max-width: 1160px;
+    padding: 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    /* justify-content: center; */
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0 auto 5rem auto;
+
+    &__item {
+      background: transparent;
+      border: solid 1px #006896;
+      color: #006896;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all ease-in-out 0.3s;
+
+      &:hover {
+        background-color: rgba(0, 104, 150, 0.1);
+      }
+
+      &.ativo {
+        background-color: #006896;
+        color: #fff;
+      }
+    }
+
+    &__vazio {
+      text-align: center;
+      color: #4a4a4a;
+      margin-bottom: 3rem;
+    }
+  }
+
+  .content-obras {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    @include tablet {
+      flex-direction: column;
+    }
+    article {
+      margin-bottom: 2rem;
+      .item-obras {
+        display: flex;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        @include tablet {
+          flex-direction: column;
+        }
+        .content-imagem {
+          width: 423px;
+          @include tablet {
+            width: 100%;
+          }
+          img {
+            width: 100%;
+            border-radius: 10px;
+            height: 444px;
+            object-fit: cover;
+          }
+        }
+      }
+      .local-pin {
+        img {
+          margin: 0 1rem 0 0;
+        }
+      }
+    }
+  }
+  .content-info {
+    padding: 20px 77px;
+    width: 700px;
+    @include tablet {
+      padding: 20px 0;
+      width: 100%;
+    }
+    b {
+      font-weight: bold;
+    }
+    h3 {
+      color: #006896;
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 24px;
+      margin-bottom: 1.3rem;
+    }
+    span {
+      font-weight: 500;
+      font-style: Medium;
+      font-size: 20px;
+      color: #4a4a4a;
+    }
+    img {
+      margin-right: 0.75rem;
+      @include tablet {
+        margin: 0 0 1rem 0;
+      }
+    }
+    p {
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 26px;
+      color: #4a4a4a;
+      max-width: 534px;
+      margin-bottom: 1.3rem;
+    }
+    .local-pin {
+      margin-bottom: 1.3rem;
+      display: flex;
+      align-items: center;
+    }
+    a {
+      color: #006896;
+      font-weight: bold;
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 26px;
+      padding: 10px;
+      border: solid 1px #006896;
+      border-radius: 8px;
+      max-width: 110px;
+      text-align: center;
+      transition: all ease-in-out 0.5s;
+      display: inline-block;
+      &:hover {
+        color: #fff;
+        background-color: #006896;
+      }
+    }
+  }
+}
+
+.obras-destaque {
+  padding: 4rem 0 6rem 0;
+  @include tablet {
+    padding: 4rem 1rem;
+  }
+  .chamada {
+    color: #4a4a4a;
+    font-weight: 400;
+    width: 690px;
+    font-size: 16px;
+    margin: 1rem auto 3rem auto;
+    line-height: 26px;
+    text-align: center;
+    @include tablet {
+      width: 100%;
+    }
+  }
+
+  .content-obras {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    @include tablet {
+      width: 100%;
+      flex-direction: column;
+    }
+    article {
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: stretch;
+      @include tablet {
+        flex-direction: column;
+      }
+      .content-carroseul {
+        width: 50%;
+        display: flex; // adicionar
+        flex-direction: column; // adicionar
+        @include tablet {
+          width: 100%;
+          margin-bottom: 2rem;
+        }
+      }
+    }
+  }
+  .content-info {
+    width: 50%;
+    padding: 20px 30px;
+    @include tablet {
+      width: 100%;
+      padding: 20px 0;
+      margin-top: 2.5rem;
+    }
+    b {
+      font-weight: bold;
+    }
+    h3 {
+      color: #006896;
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 24px;
+      margin-bottom: 1.3rem;
+    }
+    span {
+      font-weight: 500;
+      font-style: Medium;
+      font-size: 20px;
+      color: #4a4a4a;
+    }
+    img {
+      margin-right: 0.75rem;
+    }
+    p {
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 26px;
+      color: #4a4a4a;
+      max-width: 534px;
+      margin-bottom: 1.3rem;
+    }
+    .local-pin {
+      margin-bottom: 1.3rem;
+      display: flex;
+      align-items: center;
+    }
+    a {
+      color: #006896;
+      font-weight: bold;
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 26px;
+      padding: 10px;
+      border: solid 1px #006896;
+      border-radius: 8px;
+      max-width: 110px;
+      text-align: center;
+      transition: all ease-in-out 0.5s;
+      display: inline-block;
+      &:hover {
+        color: #fff;
+        background-color: #006896;
+      }
+    }
+  }
+}
+
+.carousel {
+  max-width: 800px;
+  margin: 0 auto;
+  height: 100%; // adicionar
+  display: flex; // adicionar
+  flex-direction: column; // adicionar
+}
+
+.carousel__viewport {
+  overflow: hidden;
+  width: 100%;
+  flex: 1; // adicionar — ocupa o espaço restante
+}
+
+// O track e slide acompanham
+.carousel__track {
+  display: flex;
+  transition: transform 0.4s ease;
+  height: 100%; // adicionar
+}
+
+.carousel__slide {
+  min-width: 100%;
+  flex: 0 0 100%;
+  height: 100%; // adicionar
+}
+
+.carousel__slide img {
+  width: 100%;
+  height: 600px; // era 450px — remover o valor fixo
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+  @include tablet {
+    height: 100%;
+  }
+}
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  position: absolute;
+  top: 620px;
+  width: 100%;
+}
+
+.carousel__dots .dot {
+  width: 10px;
+  height: 12px;
+  background: #006896;
+  border: none;
+  border-radius: 50%;
+  opacity: 0.4;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.carousel__dots .dot.active {
+  opacity: 1;
+}

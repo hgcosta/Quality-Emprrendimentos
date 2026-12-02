@@ -1,0 +1,138 @@
+.fale-conosco-interno {
+  padding: 6rem 0;
+  @include tablet {
+    padding: 4rem 1rem;
+  }
+  .content-fale-conosco {
+    display: flex;
+    align-items: center;
+    max-width: 1120px;
+    margin: 0 auto;
+    @include tablet {
+      flex-direction: column;
+    }
+    .col-info {
+      width: 50%;
+      @include tablet {
+        width: 100%;
+      }
+      h3 {
+        color: #006896;
+        font-weight: 700;
+        font-size: 40px;
+        line-height: 100%;
+        margin-bottom: 1.5rem;
+      }
+      p {
+        font-weight: 400;
+        font-size: 16px;
+        color: #4a4a4a;
+        line-height: 26px;
+        max-width: 550px;
+        margin-bottom: 2.5rem;
+        @include tablet {
+          max-width: inherit;
+        }
+      }
+      .info-secundaria {
+        margin-bottom: 1rem;
+      }
+      li {
+        margin-bottom: 0.5rem;
+      }
+      a {
+        font-weight: 600;
+        font-size: 16px;
+        color: #4a4a4a;
+        text-decoration: none;
+        img {
+          margin-right: 0.3rem;
+        }
+      }
+      span {
+        font-weight: bold;
+        color: #4a4a4a;
+        display: inline-block;
+        margin-bottom: 1rem;
+      }
+    }
+    .col-form {
+      width: 50%;
+      display: flex;
+      justify-content: flex-end;
+      @include tablet {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .item {
+        background: linear-gradient(180deg, #006896 0%, #004962 100%);
+        padding: 50px;
+        width: 467px;
+        @include tablet {
+          width: 100%;
+        }
+      }
+      p {
+        font-weight: 400;
+        color: #fff;
+        font-size: 16px;
+        width: 379px;
+        line-height: 26px;
+        @include tablet {
+          width: 100%;
+        }
+      }
+      .input-info {
+        display: flex;
+        flex-direction: column;
+        input {
+          border: none;
+          border-bottom: 0.7px solid #ffffff;
+          background-color: transparent;
+          margin-bottom: 1rem;
+          color: #fff;
+          font-weight: 400;
+          padding: 0.7rem;
+
+          &::placeholder {
+            color: #fff;
+          }
+          &:focus {
+            outline: none;
+          }
+        }
+        select {
+          border: none;
+          border-bottom: 0.7px solid #ffffff;
+          background-color: transparent;
+          margin-bottom: 1rem;
+          color: #fff;
+          font-weight: 400;
+          padding: 0.7rem;
+          background: #005170;
+          &::placeholder {
+            color: #fff;
+          }
+          &:focus {
+            outline: none;
+          }
+        }
+        button {
+          background-color: transparent;
+          color: #ffffff;
+          border: 1px solid #ffffff;
+          width: 152px;
+          height: 46px;
+          text-align: center;
+          border-radius: 8px;
+          margin-top: 1.5rem;
+          cursor: pointer;
+          transition: all ease-in-out 5s;
+          &:hover {
+            background-color: #ffffff5c;
+          }
+        }
+      }
+    }
+  }
+}

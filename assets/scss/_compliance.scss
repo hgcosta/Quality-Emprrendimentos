@@ -1,0 +1,132 @@
+.compliance-interno {
+  padding: 4rem 0 6rem 0;
+  @include tablet {
+    padding: 4rem 1rem;
+  }
+  .chamada {
+    color: #4a4a4a;
+    font-weight: 400;
+    width: 840px;
+    font-size: 16px;
+    margin: 1rem auto 3rem auto;
+    line-height: 26px;
+    text-align: center;
+    @include tablet {
+      width: 100%;
+      font-size: 16px;
+    }
+  }
+  .content-compliance-interno {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 5rem;
+    @include tablet {
+      width: 100%;
+      flex-direction: column;
+      margin-bottom: 2rem;
+    }
+    article {
+      width: 45%;
+      display: flex;
+      flex-direction: column;
+      border: solid 1px #006896;
+      margin: 1rem;
+      border-radius: 8px;
+      @include tablet {
+        width: 100%;
+        margin: 0 0 2rem 0;
+      }
+      .header-article {
+        display: flex;
+        padding: 2rem;
+        align-items: center;
+        img {
+          width: 35px;
+          margin-right: 10px;
+        }
+        h3 {
+          color: #006896;
+          font-weight: 700;
+          font-size: 21px;
+          margin-bottom: 0;
+        }
+      }
+      p {
+        color: #fff;
+        font-weight: 400;
+        font-size: 15px;
+        line-height: 26px;
+        margin-bottom: 1rem;
+      }
+      .content-article {
+        padding: 2rem;
+        background: linear-gradient(180deg, #006896 0%, #004962 100%);
+        height: 100%;
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+      }
+    }
+  }
+}
+.canal-denuncias {
+  max-width: 1050px;
+  margin: 0 auto;
+  width: 100%;
+
+  .item {
+    margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+  }
+  h3 {
+    color: #006896;
+    font-weight: 700;
+    font-size: 24px;
+    margin-bottom: 1.3rem;
+  }
+  p {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26px;
+    color: #4a4a4a;
+    max-width: 814px;
+    margin-bottom: 1.3rem;
+  }
+  ul {
+    padding-left: 25px;
+  }
+  li {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26px;
+    color: #4a4a4a;
+    margin-bottom: 1rem;
+  }
+  span {
+    margin-bottom: 1rem;
+  }
+  a {
+    color: #006896;
+    font-weight: bold;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 26px;
+    padding: 10px;
+    border: solid 1px #006896;
+    border-radius: 8px;
+    width: 270px;
+    text-align: center;
+    transition: all ease-in-out 0.5s;
+    display: inline-block;
+    margin: 0 0 15px 0;
+    display: inline-block;
+    &:hover {
+      background-color: #006896;
+      color: #fff;
+    }
+  }
+}

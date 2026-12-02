@@ -6,7 +6,7 @@
         <h2>Quality Empreendimentos:</h2>
         <h3> engenharia de alto valor.</h3>
         <p>Há três décadas construindo infraestruturas complexas e soluções no setor industrial e público do Nordeste.</p>
-        <a href="">Solicite seu orçamento</a>
+        <a href="<?php bloginfo('url') ?>/fale-conosco/">Solicite seu orçamento</a>
     </div>
 </section>
 <section class="servicos-home">
@@ -20,7 +20,7 @@
         <div class="carousel-container">
             <div class="carousel-track">
                 <div class="slide">
-                    <div class="card">
+                    <div class="card-servico">
                         <div class="icon"><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/icon-construcao.svg" alt=""></div>
                         <h3>Construção e Expansão industrial</h3>
                         <p>
@@ -30,12 +30,12 @@
                             de galpões, infraestruturas estratégicas e bases para
                             equipamentos pesados.
                         </p>
-                        <a href="#" class="cta">Veja mais</a>
+                        <a href="<?php bloginfo('url') ?>/servicos/" class="cta">Veja mais</a>
 
                     </div>
                 </div>
                 <div class="slide">
-                    <div class="card">
+                    <div class="card-servico">
                         <div class="icon"><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/icon-infra.svg" alt=""></div>
                         <h3>Infraestrutura pesada, terraplenagem e saneamento</h3>
                         <p>
@@ -43,12 +43,12 @@
                         e mobilização de frotas para grandes escalas. Oferecemos
                         soluções em terraplenagem, pavimentação, drenagem e saneamento.
                         </p>
-                        <a href="#" class="cta">Veja mais</a>
+                        <a href="<?php bloginfo('url') ?>/servicos/" class="cta">Veja mais</a>
 
                     </div>
                 </div>
                 <div class="slide">
-                    <div class="card">
+                    <div class="card-servico">
                         <div class="icon"><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/icon-reforma.svg" alt=""></div>
                         <h3>Reformas, retrofit e manutenção estratégica</h3>
                         <p>
@@ -56,11 +56,11 @@
                         recuperar e adaptar edificações históricas e corporativas,
                         equilibrando estética, funcionalidade e durabilidade.
                         </p>
-                        <a href="#" class="cta">Veja mais</a>
+                        <a href="<?php bloginfo('url') ?>/servicos/" class="cta">Veja mais</a>
                     </div>
                 </div>
                 <div class="slide">
-                    <div class="card">
+                    <div class="card-servico">
                         <div class="icon"><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/icon-construcao.svg" alt=""></div>
                         <h3>Locação de equipamentos e containers</h3>
                         <p>
@@ -68,7 +68,7 @@
                         modulares, garantindo praticidade, segurança e redução de
                         custos em obras civis, indústrias e eventos.
                         </p>
-                        <a href="#" class="cta">Veja mais</a>
+                        <a href="<?php bloginfo('url') ?>/servicos/" class="cta">Veja mais</a>
 
                     </div>
                 </div>
@@ -79,11 +79,7 @@
             <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/rigth-a.png" alt="Anterior">
         </button>
     </div>
-    <div class="content-cta-geral">
-        <div class="linha"></div>
-            <a href="" class="ver-todos">Ver todos os serviços</a>
-    </div>
-</section>
+    </section>
 <section class="galeria-obras-home">
     <div class="container-fluid content-galeria-home">
         <article>
@@ -114,40 +110,35 @@
         </button>
         <div class="carousel-single-container">
             <div class="carousel-single-track">
-                <div class="carousel-single-slide">
-                    <div class="carousel-single-card">
-                        <div class="content-imagem">
-                           <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/obras-ing-home-1.jpg" alt="">
-                        </div>
-                        <div class="content-info">
-                            <h4>NERD - Núcleo de Empreendedorismo e Residência Digital</h4>
-                            <div class="local-pin">
-                                <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/pin.svg" alt="">
-                                <span>Porto Digital, Recife</span>
+                 <?php
+                    $args = array (
+                        'post_type' => 'obras',
+                    );
+                    $the_query = new WP_Query ( $args );?>
+                    <?php if ( have_posts() ) : while ( $the_query->have_posts() ) : $the_query->the_post(); ?>
+                        <div class="carousel-single-slide">
+                            <div class="carousel-single-card">
+                                <div class="content-imagem">
+                                   <?php the_post_thumbnail();?>
+                                </div>
+                                <div class="content-info">
+                                     <h4><?php the_title('')?></h4>
+                                        <div class="local-pin">
+                                            <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/pin.svg" alt="">
+                                            <span><?php the_field('local'); ?></span>
+                                        </div>
+                                    <?php
+                                        $content = get_the_content();
+                                        $trimmed = mb_substr(strip_tags($content, '<p>'), 0, 441);
+                                        $trimmed = rtrim($trimmed) . '....';
+                                        echo wpautop($trimmed);
+                                        ?>
+                                    <a href="<?php the_permalink(); ?>">Saiba mais</a>
+                                </div>
                             </div>
-                            <p>O centro do Recife Antigo continua retomando a vida com o olhar voltado a inovação e modernização de prédios históricos. Por isso, a Quality mais uma vez participou da obra de um novo retrofit, o Núcleo de Empreendedorismo e Residência Digital (NERD).</p>
-                            <p>O hub do Porto Digital, sendo um patrimônio tombado pelo Iphan com 1.807m² virou um centro para startups e tecnologias. Com o investimento total de R$ 18,5 milhões conciliamos....</p>
-                            <a href="">Saiba mais</a>
                         </div>
-                    </div>
-                </div>
-                <div class="carousel-single-slide">
-                    <div class="carousel-single-card">
-                       <div class="content-imagem">
-                           <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/tramontina-obra-02.jpg" alt="">
-                        </div>
-                        <div class="content-info">
-                            <h4>Tramontina - Complexo industrial</h4>
-                            <div class="local-pin">
-                                <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/pin.svg" alt="">
-                                <span>Moreno (PE)</span>
-                            </div>
-                            <p>Em mais um ano de história de parceria com a Tramontina, a Quality Empreendimentos realizou a obra de construção civil e terraplanagem (165 dias de prazo) de duas grandes unidades da marca no município de Moreno (PE) com serviço full service:</p>
-                            <p>A construção civil desta unidade demandou 518 dias e resultou em uma área construída de 58.494,93 m². Foram utilizadas estruturas metálicas em pilares e cobertura, laje steel deck para agilidade e piso industrial em concreto com fibra de polietileno... </p>
-                            <a href="">Saiba mais</a>
-                        </div>
-                    </div>
-                </div>
+                <?php endwhile;?> <?php endif; ?>
+                <?php  wp_reset_postdata();?>
             </div>
         </div>
         <button class="carousel-single-arrow carousel-single-next">
@@ -156,7 +147,25 @@
     </div>
      <div class="content-cta-geral">
         <div class="linha"></div>
-        <a href="" class="ver-todos">Ver todas as obras</a>
+        <a href="<?php bloginfo('url') ?>/obras/" class="ver-todos">Ver todas as obras</a>
+    </div>
+</section>
+
+<section class="clientes">
+    <div class="container content-clientes">
+        <div class="owl-carousel owl-carousel-clientes owl-theme">
+          <?php
+            // Pega o ID da página "Clientes" pelo slug
+            $pagina_clientes = get_page_by_path('clientes');
+            
+            if ($pagina_clientes && have_rows('clientes', $pagina_clientes->ID)):
+                while( have_rows('clientes', $pagina_clientes->ID) ): the_row(); ?>
+                    <article class="item">
+                        <img src="<?php the_sub_field('logo'); ?>" alt="">
+                    </article>
+                <?php endwhile;
+            endif; ?>
+        </div>
     </div>
 </section>
 
@@ -164,96 +173,103 @@
     <div class="content-equipamentos-home">
         <h3>Equipamentos</h3>
     </div>
-    <div class="carousel-wrapper">
-        <button class="arrow prev">
-            <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/left-a.png" alt="Proximo">
-        </button>
-        <div class="carousel-container">
-            <div class="carousel-track">
-                <div class="slide">
-                    <div class="card">
+    
+    <?php
+        // Pega o ID da página "Equipamentos" pelo slug
+        $pagina_equipamentos = get_page_by_path('equipamentos');
+        $equipamentos_rows = $pagina_equipamentos ? get_field('adicionar_equipamento', $pagina_equipamentos->ID) : false;
+        $equipamentos_validos = array();
+        if (is_array($equipamentos_rows)) {
+            foreach ($equipamentos_rows as $linha_equipamento) {
+                if (!empty($linha_equipamento['imagem']) || !empty($linha_equipamento['nome'])) {
+                    $equipamentos_validos[] = $linha_equipamento;
+                }
+            }
+        }
+        $total_equipamentos = count($equipamentos_validos);
+    ?>
+    <div class="owl-carousel owl-carousel-equipamentos owl-theme" data-total="<?php echo $total_equipamentos; ?>">
+                <?php foreach ($equipamentos_validos as $equipamento): ?>
+                 <div class="item">
+                    <div class="card-equipamentos">
                         <div class="content-img">
-                            <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/escavadeira.png" alt="Escavadeira Hidráulica Komatsu PC-200">
+                            <img src="<?php echo esc_url($equipamento['imagem']); ?>" alt="<?php echo esc_attr($equipamento['nome']); ?>">
                         </div>
-                        <h4>Escavadeira Hidráulica Komatsu PC-200</h4>
-                        <p id="escavadeira">Projetada para o mais alto nível de segurança e conforto operacional. Ideal para otimizar o ambiente de trabalho e prevenir acidentes, elevando a produtividade da sua obra.</p>
+                        <h4><?php echo esc_html($equipamento['nome']); ?></h4>
+                        <p id="escavadeira"><?php echo esc_html($equipamento['informacao']); ?></p>
                     </div>
                 </div>
-                <div class="slide">
-                    <div class="card">
-                        <div class="content-img">
-                            <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/munck.jpg" alt="Muncks">
-                        </div>
-                        <h4>Muncks</h4>
-                        <p id="muncks">Equipamentos essenciais para a movimentação de cargas na construção civil. Utilizados para descarga de maquinário, montagem de estruturas, movimentação de silos e tanques, em modelos montados sobre caminhão convencional ou conjunto integrado.</p>
-                    </div>
-                </div>
-                <div class="slide">
-                    <div class="card">
-                      <div class="content-img">
-                        <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/container.jpg" alt="Containers">
-                      </div>
-                      <h4>Containers</h4>
-                      <p id="containers">Oito modelos adaptáveis para canteiros de obras, indústrias e eventos. Soluções modulares para escritórios, almoxarifados, vestiários, alojamentos, ambulatórios e sanitários.</p>
-                    </div>
-                </div>
-                
-                <!-- <div class="slide">
-                    <div class="card">
-                      <div class="content-img">
-                        <img src="" alt="">
-                      </div>
-                      <h4>Containers</h4>
-                      <p>Oito modelos adaptáveis para canteiros de obras, indústrias e eventos. Soluções modulares para escritórios, almoxarifados, vestiários, alojamentos, ambulatórios e sanitários.</p>
-                    </div>
-                </div> -->
+                <?php endforeach; ?>
+    </div>
+</section>
+<div class="content-cta-geral-equipamentos">
+        <div class="linha"></div>
+            <a href="<?php bloginfo('url') ?>/equipamentos/" class="ver-todos">Ver todos equipamentos</a>
+    </div>
 
-            </div>
+<section class="compromisso-home">
+    <div class="container content-compromisso">
+        <div class="col-info">
+            <h3>Compromisso ESG</h3>
+            <p>Nossa atuação em Compliance está integrada aos nossos objetivos de ESG (Ambiental, Social e Governança). Trabalhamos para que o impacto de nossas obras seja positivo não apenas tecnicamente, mas também do ponto de vista social e ambiental, respeitando rigorosamente a legislação vigente e adotando as melhores práticas do setor de engenharia.</p>
         </div>
-        <button class="arrow next">
-            <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/rigth-a.png" alt="Anterior">
-        </button>
-    </div>
-    <div class="content-cta-geral">
-        <div class="linha"></div>
-            <a href="" class="ver-todos">Ver todos os serviços</a>
+        <div class="col-img">
+            <img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/img/img-compromisso.png" alt="Compromisso ESG">
+        </div>
     </div>
 </section>
-<section class="compliance-home">
-   <div class="content-info-compliance">
-        <h3>Compliance</h3>
-    </div>
-    <div class="accordion">
-        <div class="accordion__item active">
-            <button class="accordion__header">
-            Compliance e integridade
-            <span class="accordion__icon"><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/arrow-down.svg" alt="arrow-down"></span>
-            </button>
-            <div class="accordion__content">
-                <p>
-                    Nosso compromisso com compliance garante que todas as atividades sejam
-                    realizadas com ética, transparência e respeito às normas vigentes.
-                </p>
-            </div>
+
+
+<section class="fale-conosco-home">
+    <div class="container content-fale-conosco">
+        <div class="col-info">
+            <h3>Fale Conosco</h3>
+            <p>Para projetos complexos, o primeiro passo é uma conversa especializada. Solicite agora um estudo técnico para o seu empreendimento e descubra como a Quality Empreendimentos pode otimizar seu custo, prazo e resultado.</p>
+            <span>Atendimento direto</span>
+            <p class="info-secundaria">Entre em contato com nossa equipe para solicitações e informações rápidas.</p>
+            <ul class="list-unstyled">
+                <li><a href=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/call.svg" alt=""> (81) 3059.8366 </a></li>
+                <li><a href=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/email.svg" alt=""> qualityemp@qualityemp.com.br</a></li>
+                <li><a href=""><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/place.svg" alt=""> Rua Moacir Albuquerque, 299 - Recife - PE</a></li>
+            </ul>
+            <p>Nosso escritório está estrategicamente localizado em Pernambuco, atendendo o Nordeste há quase 30 anos. </p>
         </div>
-        <div class="accordion__item">
-            <button class="accordion__header">
-            Nossas diretrizes de conduta
-            <span class="accordion__icon"><img src="<?php echo get_stylesheet_directory_uri(); ?>/assets/icons/arrow-down.svg" alt="arrow-down"></span>
-            </button>
-            <div class="accordion__content">
-                <p>
-                    Operamos baseados em um Código de Ética e Conduta que orienta todas as decisões da companhia. Este documento estabelece normas claras para a prevenção de conflitos de interesse, combate à corrupção e promoção de uma concorrência leal. 
-                    Mais do que um conjunto de regras, nossa governança é uma ferramenta de proteção para nossos parceiros, oferecendo segurança jurídica e mitigação de riscos em contratos de alta complexidade.
-                </p>
-            </div>
+        <div class="col-form">
+          <div class="item">
+              <p>Preencha o formulário e descreva a necessidade da sua obra, seja industrial ou logística. Nosso time entrará em contato para avaliar seu projeto.</p>
+                <div class="input-info">
+                    <input type="text" placeholder="Nome completo" name="nome">
+                    <input type="email" placeholder="Email" name="email">
+                    <input type="tel" placeholder="Telefone" name="telefone">
+                    <input type="text" placeholder="Empresa" name="empresa">
+                    <select id="servico" name="servico">
+                        <option value="">Cargo</option>
+                        <optgroup label="Gestão">
+                            <option value="gerente_projetos">Gerente de Projetos</option>
+                            <option value="coordenador">Coordenador</option>
+                            <option value="diretor">Diretor</option>
+                        </optgroup>
+                        <optgroup label="Outros">
+                            <option value="comprador">Comprador</option>
+                            <option value="administrativo">Administrativo</option>
+                            <option value="outro">Outro</option>
+                        </optgroup>
+                    </select>
+                    <select id="servico" name="servico">
+                        <option value="">Tipo do serviço</option>
+                        <option value="locacao">Locação de equipamentos e containers</option>
+                        <option value="infraestrutura">Infraestrutura pesada</option>
+                        <option value="terraplenagem">Terraplenagem e saneamento</option>
+                        <option value="construcao">Construção e expansão industrial</option>
+                    </select>
+                    <button>Solicitar cotação</button>
+                </div>
+          </div>
         </div>
-    </div>
-    <div class="content-cta-geral">
-        <div class="linha"></div>
-            <a href="" class="ver-todos">Ir para página completa</a>
     </div>
 </section>
+
+
 <script>
 
     const track = document.querySelector('.carousel-track');
@@ -289,15 +305,15 @@
     });
 
 /* AUTOPLAY */
-    // setInterval(()=>{
+ setInterval(()=>{
 
-    //     if(index < slides.length - 3){
-    //         index++;
-    //     }else{
-    //         index = 0;
-    //     }
-    //     updateCarousel();
-    // },4000);
+     if(index < slides.length - 3){
+         index++;
+     }else{
+         index = 0;
+     }
+     updateCarousel();
+ },10000);
 
 
     document.addEventListener("DOMContentLoaded", function(){
@@ -357,6 +373,9 @@ updateCarousel();
 
 },4000);
 
+
+
+
 });
 
 const accordionItems = document.querySelectorAll(".accordion__item");
@@ -377,5 +396,48 @@ accordionItems.forEach(item => {
   });
 });
 
+
+$('.owl-carousel-clientes').owlCarousel({
+    loop:true,
+    margin:10,
+    nav:true,
+    dots:false,   
+    autoplay:true,
+    autoplayTimeout:1000,
+    autoplayHoverPause:true,
+    responsive:{
+        0:{
+            items:1
+        },
+        600:{
+            items:3
+        },
+        1000:{
+            items:5
+        }
+    }
+})
+
+var totalEquipamentos = parseInt($('.owl-carousel-equipamentos').data('total'), 10) || 0;
+$('.owl-carousel-equipamentos').owlCarousel({
+    loop:true,
+    margin:10,
+    nav:true,
+    dots:false,
+    autoplay:true,
+    autoplayTimeout:15000,
+    autoplayHoverPause:true,
+    responsive:{
+        0:{
+            items: Math.min(1, totalEquipamentos) || 1
+        },
+        600:{
+            items: Math.min(1, totalEquipamentos) || 1
+        },
+        1000:{
+            items: Math.min(3, totalEquipamentos) || 3
+        }
+    }
+})
 </script>
 <?php get_footer()?>

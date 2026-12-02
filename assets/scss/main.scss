@@ -1,8 +1,21 @@
 @import "variaveis";
 @import "mixins";
-@import "geral";
-@import "home";
 @import "responsivo";
+@import "servicos";
+@import "clientes";
+@import "fale-conosco";
+@import "compliance";
+@import "obras";
+@import "geral";
+@import "sobre";
+@import "equipamentos";
+@import "parceiros";
+@import "programa";
+@import "lgpd";
+@import "denuncia";
+@import "home";
+@import "container";
+
 html {
   scroll-behavior: smooth;
 }
